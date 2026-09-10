@@ -1,5 +1,5 @@
 [workspace]
-members = ["rate-latency-tool", "tpu-tools-common", "transaction-bench"]
+members = ["leader-timing-tool", "rate-latency-tool", "tpu-tools-common", "transaction-bench"]
 
 resolver = "2"
 

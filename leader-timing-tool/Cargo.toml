@@ -1,0 +1,27 @@
+[package]
+name = "solana-leader-timing-tool"
+version = "0.1.0"
+authors = { workspace = true }
+repository = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+description = "Drive the TPU client scheduler for leader timing diagnostics without sending transactions."
+readme = "README.md"
+
+[dependencies]
+agave-logger = { workspace = true }
+async-trait = { workspace = true }
+clap = { workspace = true, features = ["derive"] }
+solana-cli-config = { workspace = true }
+solana-commitment-config = { workspace = true }
+solana-keypair = { workspace = true }
+solana-rpc-client = { workspace = true }
+solana-signer = { workspace = true }
+solana-tpu-client-next = { workspace = true }
+solana-tpu-tools-common = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-util = { workspace = true, features = ["rt"] }
+
+[lints]
+workspace = true

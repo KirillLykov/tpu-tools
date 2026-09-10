@@ -7336,6 +7336,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "solana-leader-timing-tool"
+version = "0.1.0"
+dependencies = [
+ "agave-logger",
+ "async-trait",
+ "clap 4.6.5",
+ "solana-cli-config",
+ "solana-commitment-config",
+ "solana-keypair",
+ "solana-rpc-client",
+ "solana-signer",
+ "solana-tpu-client-next",
+ "solana-tpu-tools-common",
+ "tokio",
+ "tokio-util 0.7.19",
+]
+
+[[package]]
 name = "solana-ledger"
 version = "4.4.0-alpha.3"
 dependencies = [
