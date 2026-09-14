@@ -195,6 +195,8 @@ pub async fn run_client(
                     connect: send_fanout.saturating_add(1),
                 },
                 override_initial_congestion_window: None,
+                skip_current_leader_if_late: true,
+                slot_update_latency: 5,
             };
 
             let mut payer_iter = accounts.payers.iter().cycle();

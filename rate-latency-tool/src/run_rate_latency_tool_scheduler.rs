@@ -30,6 +30,8 @@ pub async fn run_rate_latency_tool_scheduler<F, S>(
         max_reconnect_attempts,
         leaders_fanout,
         override_initial_congestion_window,
+        skip_current_leader_if_late,
+        slot_update_latency,
     }: ConnectionWorkersSchedulerConfig,
     stats: Arc<SendTransactionStats>,
     cancel: CancellationToken,
@@ -83,10 +85,12 @@ where
             let leader_window_end_ms =
                 slot_estimate.and_then(|estimate| estimate.leader_window_end_ms);
             let skip_current = select_send_leaders(
+                skip_current_leader_if_late,
                 &next_leaders,
                 leaders_fanout.send,
                 leader_window_end_ms,
                 rtt_ms,
+                slot_update_latency,
                 timestamp(),
                 &mut send_leaders,
             );
@@ -185,15 +189,24 @@ fn select_unique_leaders(
 
 /// Uses the same arrival-time policy as Agave's transaction scheduler.
 fn select_send_leaders(
+    skip_current_leader_if_late: bool,
     leaders: &[SocketAddr],
     max_leaders: usize,
     leader_window_end_ms: Option<u64>,
     rtt_ms: Option<u64>,
+    slot_update_latency: u64,
     now_ms: u64,
     selected_leaders: &mut Vec<SocketAddr>,
 ) -> bool {
-    let skip_current =
-        leaders.len() > 1 && should_skip_current_leader(leader_window_end_ms, rtt_ms, now_ms);
+    let skip_current = leaders.len() > 1
+        && should_skip_current_leader(
+            skip_current_leader_if_late,
+            leader_window_end_ms,
+            rtt_ms,
+            now_ms,
+            slot_update_latency,
+        );
+
     let candidates = if skip_current { &leaders[1..] } else { leaders };
     select_unique_leaders(candidates, max_leaders, selected_leaders);
     skip_current

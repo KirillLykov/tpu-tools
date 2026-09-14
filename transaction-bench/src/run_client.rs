@@ -340,6 +340,8 @@ async fn build_schedulers(
                 connect: scheduler_params.send_fanout.saturating_add(1),
             },
             override_initial_congestion_window: scheduler_params.initial_congestion_window,
+            skip_current_leader_if_late: true,
+            slot_update_latency: 5,
         };
 
         let (_, update_identity_receiver) = watch::channel(None);

@@ -55,7 +55,7 @@ solana-instruction = "=3.5.0"
 solana-keypair = "=3.1.2"
 solana-leader-schedule = { path = "../solana_2/leader-schedule", features = ["agave-unstable-api"] }
 solana-measure = { path = "../solana_2/measure", features = ["agave-unstable-api"] }
-solana-message = "=4.5.0"
+solana-message = "4.5.0"
 solana-metrics = { path = "../solana_2/metrics", features = ["agave-unstable-api"] }
 solana-native-token = "=3.0.0"
 solana-net-utils = { path = "../solana_2/net-utils", features = ["agave-unstable-api"] }

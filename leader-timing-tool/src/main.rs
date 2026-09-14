@@ -70,6 +70,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
             connect: usize::from(connect_fanout),
         },
         override_initial_congestion_window: None,
+        skip_current_leader_if_late: true,
+        slot_update_latency: 5,
     };
     let (_, websocket_url) =
         ConfigInput::compute_websocket_url_setting("", "", &cli.json_rpc_url, "");
@@ -95,7 +97,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
         &factory,
         scheduler_config,
         Duration::from_millis(cli.tick_interval_ms.get()),
-        cli.duration.map(|seconds| Duration::from_secs(seconds.get())),
+        cli.duration
+            .map(|seconds| Duration::from_secs(seconds.get())),
         cancel.clone(),
     )
     .await;
@@ -116,12 +119,8 @@ async fn run_scheduler(
     let updater = factory.create_updater().await?;
     let (sender, receiver) = mpsc::channel(1);
     let (_, identity_receiver) = watch::channel(None);
-    let scheduler = ConnectionWorkersScheduler::new(
-        updater,
-        receiver,
-        identity_receiver,
-        cancel.clone(),
-    );
+    let scheduler =
+        ConnectionWorkersScheduler::new(updater, receiver, identity_receiver, cancel.clone());
     let scheduler_run = scheduler.run_with_broadcaster(config, Box::new(DiscardBroadcaster));
     tokio::pin!(scheduler_run);
 
